@@ -4,14 +4,23 @@ function clearDisplay() {
         }
 
 function appendToDisplay(value) {
+    if (display.value === "Error") {
+            display.value = "";
+        }
             display.value += value;
         }
 
 function calculate() {
             try {
-                display.value = eval(display.value);
+               let result = eval(display.value);
+               if(result== Infinity || result == -Infinity) {
+                display.value = "Error";
+               }
+               else{
+               display.value = result;
+               }
             } catch (error) {
                 display.value = "Error";
             }
-            
+
         }
